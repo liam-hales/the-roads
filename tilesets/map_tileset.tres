@@ -1,0 +1,72 @@
+[gd_resource type="TileSet" format=3 uid="uid://kie0afw7ykyr"]
+
+[ext_resource type="Texture2D" uid="uid://dube0sgxw7qtl" path="res://assets/tiles/ground_tiles.png" id="1_porvx"]
+[ext_resource type="Texture2D" uid="uid://w2adpijoew1s" path="res://assets/tiles/motorway_road_tiles.png" id="2_2glat"]
+[ext_resource type="Texture2D" uid="uid://dd5t7m4i6hbjp" path="res://assets/tiles/motorway_barrier_tiles.png" id="3_qgu41"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2hxic"]
+texture = ExtResource("1_porvx")
+texture_region_size = Vector2i(256, 192)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dny50"]
+texture = ExtResource("2_2glat")
+texture_region_size = Vector2i(256, 192)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+7:1/0 = 0
+6:1/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+6:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tlbkq"]
+texture = ExtResource("3_qgu41")
+texture_region_size = Vector2i(288, 208)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+4:1/0 = 0
+
+[resource]
+tile_shape = 1
+tile_size = Vector2i(256, 192)
+sources/0 = SubResource("TileSetAtlasSource_2hxic")
+sources/1 = SubResource("TileSetAtlasSource_dny50")
+sources/2 = SubResource("TileSetAtlasSource_tlbkq")
