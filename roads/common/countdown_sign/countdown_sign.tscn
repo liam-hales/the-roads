@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b8pv7rdksax4r"]
+
+[ext_resource type="Texture2D" uid="uid://b00805o5g4e4l" path="res://roads/common/countdown_sign/motorway_countdown_sign.png" id="1_2o2sn"]
+[ext_resource type="Script" uid="uid://beyoe4mpuj7qn" path="res://roads/common/countdown_sign/countdown_sign.gd" id="1_a5eu2"]
+
+[node name="CountdownSign" type="Node2D" unique_id=2064904683]
+script = ExtResource("1_a5eu2")
+
+[node name="Sign" type="Sprite2D" parent="." unique_id=1392031488]
+texture = ExtResource("1_2o2sn")
+hframes = 4
+vframes = 2
