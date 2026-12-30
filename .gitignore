@@ -1,0 +1,8 @@
+# Godot
+.godot/*
+
+# Misc
+.DS_Store
+
+# Logs
+*.log*
