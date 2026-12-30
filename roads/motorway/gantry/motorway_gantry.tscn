@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dvg4ttmwmnb1u"]
+
+[ext_resource type="Script" uid="uid://cwjxefurteo3q" path="res://roads/motorway/gantry/motorway_gantry.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://fsedrxdccn7q" path="res://roads/motorway/gantry/motorway_gantry.png" id="2"]
+
+[sub_resource type="FontVariation" id="SignFont"]
+variation_embolden = 0.6
+variation_transform = Transform2D(0.9, 0, 0, 1, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="SignMaterial"]
+blend_mode = 4
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mjcqo"]
+viewport_path = NodePath("Top/SignViewport")
+
+[node name="MotorwayGantry" type="Node2D" unique_id=795683622]
+script = ExtResource("1")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=422364780]
+position = Vector2(0, -396)
+texture = ExtResource("2")
+offset = Vector2(0, 300)
+hframes = 6
+vframes = 2
+frame = 5
+
+[node name="CentrePillar" type="Sprite2D" parent="." unique_id=1767300959]
+z_index = 1
+texture = ExtResource("2")
+hframes = 6
+vframes = 2
+frame = 1
+
+[node name="Top" type="Sprite2D" parent="." unique_id=1924870166]
+z_index = 2
+position = Vector2(0, -96)
+texture = ExtResource("2")
+hframes = 6
+vframes = 2
+
+[node name="SignViewport" type="SubViewport" parent="Top" unique_id=168457742]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(82, 100)
+
+[node name="TextLabels" type="Node2D" parent="Top/SignViewport" unique_id=1957972755]
+modulate = Color(0.9098039, 0.8901961, 0.83137256, 1)
+texture_filter = 2
+rotation = 0.6435011
+scale = Vector2(0.625, 0.5)
+skew = -0.64350116
+
+[node name="Region" type="Label" parent="Top/SignViewport/TextLabels" unique_id=1127760350]
+offset_left = 10.0
+offset_right = 162.0
+offset_bottom = 31.0
+theme_override_fonts/font = SubResource("SignFont")
+theme_override_font_sizes/font_size = 22
+text = "The North"
+clip_text = true
+
+[node name="Road" type="Label" parent="Top/SignViewport/TextLabels" unique_id=500858769]
+offset_left = 10.0
+offset_top = 24.0
+offset_right = 90.0
+offset_bottom = 52.0
+theme_override_fonts/font = SubResource("SignFont")
+theme_override_font_sizes/font_size = 20
+text = "M6"
+clip_text = true
+
+[node name="Destination" type="Label" parent="Top/SignViewport/TextLabels" unique_id=1020363227]
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 90.0
+offset_bottom = 74.0
+theme_override_fonts/font = SubResource("SignFont")
+theme_override_font_sizes/font_size = 17
+text = "Town"
+clip_text = true
+
+[node name="Junction" type="Label" parent="Top/SignViewport/TextLabels" unique_id=737393582]
+offset_left = 98.0
+offset_top = 34.0
+offset_right = 132.0
+offset_bottom = 62.0
+theme_override_fonts/font = SubResource("SignFont")
+theme_override_font_sizes/font_size = 20
+text = "J2"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="SignText" type="Sprite2D" parent="Top" unique_id=274853764]
+material = SubResource("SignMaterial")
+position = Vector2(-107, -61)
+texture = SubResource("ViewportTexture_mjcqo")
+centered = false
+
+[node name="SpeedSigns" type="Sprite2D" parent="." unique_id=573536391]
+visible = false
+z_index = 3
+position = Vector2(0, -96)
+texture = ExtResource("2")
+hframes = 6
+vframes = 2
+frame = 2
