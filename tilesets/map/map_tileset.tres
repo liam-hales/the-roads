@@ -1,8 +1,8 @@
 [gd_resource type="TileSet" format=3 uid="uid://kie0afw7ykyr"]
 
-[ext_resource type="Texture2D" uid="uid://dube0sgxw7qtl" path="res://assets/tiles/ground_tiles.png" id="1_porvx"]
-[ext_resource type="Texture2D" uid="uid://w2adpijoew1s" path="res://assets/tiles/motorway_road_tiles.png" id="2_2glat"]
-[ext_resource type="Texture2D" uid="uid://dd5t7m4i6hbjp" path="res://assets/tiles/motorway_barrier_tiles.png" id="3_qgu41"]
+[ext_resource type="Texture2D" uid="uid://dube0sgxw7qtl" path="res://tilesets/map/ground_tiles.png" id="1_porvx"]
+[ext_resource type="Texture2D" uid="uid://w2adpijoew1s" path="res://tilesets/map/motorway_road_tiles.png" id="2_2glat"]
+[ext_resource type="Texture2D" uid="uid://dd5t7m4i6hbjp" path="res://tilesets/map/motorway_barrier_tiles.png" id="3_qgu41"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2hxic"]
 texture = ExtResource("1_porvx")

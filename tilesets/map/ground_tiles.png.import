@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd5t7m4i6hbjp"
-path="res://.godot/imported/motorway_barrier_tiles.png-ad0e2291ddf61f70f641d4a04744d8e9.ctex"
+uid="uid://dube0sgxw7qtl"
+path="res://.godot/imported/ground_tiles.png-a433ea7a01fafc179eac062695c74016.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/motorway_barrier_tiles.png"
-dest_files=["res://.godot/imported/motorway_barrier_tiles.png-ad0e2291ddf61f70f641d4a04744d8e9.ctex"]
+source_file="res://tilesets/map/ground_tiles.png"
+dest_files=["res://.godot/imported/ground_tiles.png-a433ea7a01fafc179eac062695c74016.ctex"]
 
 [params]
 

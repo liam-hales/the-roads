@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b6nkjcxp77kee"]
 
-[ext_resource type="TileSet" uid="uid://kie0afw7ykyr" path="res://tilesets/map_tileset.tres" id="4_tefeu"]
+[ext_resource type="TileSet" uid="uid://kie0afw7ykyr" path="res://tilesets/map/map_tileset.tres" id="4_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=1973193854]
 
