@@ -31,7 +31,7 @@ const SIGN_COLOURS: Dictionary = {
 
 ## The direction the gantry
 ## is facing, e.g. Left
-@export()
+@export
 var direction: Direction = Direction.LEFT:
   set(value):
     direction = value
@@ -39,7 +39,7 @@ var direction: Direction = Direction.LEFT:
 
 ## The speed limit shown below
 ## the gantry sign, e.g. 50
-@export()
+@export
 var speed_limit: SpeedLimit = SpeedLimit.NONE:
   set(value):
     speed_limit = value
@@ -47,7 +47,7 @@ var speed_limit: SpeedLimit = SpeedLimit.NONE:
 
 ## The signs large region
 ## text, e.g. The North
-@export()
+@export
 var region: String = "The North":
   set(value):
     region = value
@@ -55,7 +55,7 @@ var region: String = "The North":
 
 ## The signs road name
 ## text, e.g. M6
-@export()
+@export
 var road: String = "M6":
   set(value):
     road = value
@@ -63,7 +63,7 @@ var road: String = "M6":
 
 ## The signs small destination
 ## text, e.g. The Town
-@export()
+@export
 var destination: String = "Town":
   set(value):
     destination = value
@@ -71,7 +71,7 @@ var destination: String = "Town":
 
 ## The signs junction
 ## text, e.g. J2
-@export()
+@export
 var junction: String = "J2":
   set(value):
     junction = value

@@ -24,7 +24,7 @@ const SIGN_TEXTURES: Dictionary = {
 
 ## The type of road the sign
 ## is for, e.g. Motorway
-@export()
+@export
 var road_type: RoadType = RoadType.MOTORWAY:
   set(value):
     road_type = value
@@ -32,7 +32,7 @@ var road_type: RoadType = RoadType.MOTORWAY:
 
 ## The direction the gantry
 ## is facing, e.g. Left
-@export()
+@export
 var direction: Direction = Direction.LEFT:
   set(value):
     direction = value
@@ -40,7 +40,7 @@ var direction: Direction = Direction.LEFT:
 
 ## What the sign should display. Either the countdown
 ## marker or the rear of the sign, e.g. Three Bars
-@export()
+@export
 var display: Display = Display.THREE_BARS:
   set(value):
     display = value
