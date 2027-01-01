@@ -26,6 +26,12 @@ var spec: VehicleSpec
 @export
 var start_direction: Direction = Direction.UP_RIGHT
 
+## The current speed
+## of the vehicle
+var speed: float:
+  get:
+    return _speed
+
 var _speed: float = 0.0       # Vehicle speed in mph, negative value for reverse
 var _heading: float = 0.0     # Vehicle heading
 var _steering: float = 0.0    # Vehicle steering, -1 for full left, 1 for full right
