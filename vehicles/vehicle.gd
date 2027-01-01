@@ -11,10 +11,10 @@ enum Direction {
   UP_RIGHT = 3,
 }
 
-const METRE := 5.5            # Pixel count in a metre
-const MPH := 0.447 * METRE    # 1 mph in pixels per second
-const SQUASH := 0.75          # Amount to squash for isometric view, calculated from tile size
-const DIRECTIONS := 64        # Sprite image count in a full vehicle turn
+const METRE: float = 5.5            # Pixel count in a metre
+const MPH: float = 0.447 * METRE    # 1 mph in pixels per second
+const SQUASH: float = 0.75          # Amount to squash for isometric view, calculated from tile size
+const DIRECTIONS: int = 64          # Sprite image count in a full vehicle turn
 
 ## The vehicle spec used to define its
 ## appearance, size, speed and handling
@@ -26,9 +26,9 @@ var spec: VehicleSpec
 @export
 var start_direction: Direction = Direction.UP_RIGHT
 
-var _speed := 0.0             # Vehicle speed in mph, negative value for reverse
-var _heading := 0.0           # Vehicle heading
-var _steering := 0.0          # Vehicle steering, -1 for full left, 1 for full right
+var _speed: float = 0.0       # Vehicle speed in mph, negative value for reverse
+var _heading: float = 0.0     # Vehicle heading
+var _steering: float = 0.0    # Vehicle steering, -1 for full left, 1 for full right
 
 var _delta: float:
   get:
@@ -47,7 +47,6 @@ func _ready() -> void:
 
   _heading = start_direction * PI / 2
   _update_sprites(false)
-
 
 ## Used to drive the vehicle using the
 ## [param pedal] and [param wheel] controls
