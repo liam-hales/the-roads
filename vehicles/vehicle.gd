@@ -36,7 +36,7 @@ var _speed: float = 0.0       # Vehicle speed in mph, negative value for reverse
 var _heading: float = 0.0     # Vehicle heading
 var _steering: float = 0.0    # Vehicle steering, -1 for full left, 1 for full right
 
-var _delta: float:
+var _physics_delta: float:
   get:
     return get_physics_process_delta_time()
 
@@ -71,24 +71,24 @@ func _apply_pedal(value: float, is_braking: bool) -> void:
   # If braking then the pedal is being pushed against the direction of
   # travel so we need to slow the vehicle down by the rate from the spec
   if (is_braking == true):
-    _speed = move_toward(_speed, 0, (spec.braking * absf(value) * _delta))
+    _speed = move_toward(_speed, 0, (spec.braking * absf(value) * _physics_delta))
     return
 
   # If the value is positive then we need to increase the
   # vehicle speed by the acceleration rate from the spec
   if (value > 0):
-    _speed = move_toward(_speed, spec.max_speed, (spec.acceleration * value * _delta))
+    _speed = move_toward(_speed, spec.max_speed, (spec.acceleration * value * _physics_delta))
     return
 
   # If the value is negative then we need to increase the vehicle
   # speed in reverse by the acceleration rate from the spec
   if (value < 0):
-    _speed = move_toward(_speed, -spec.max_reverse_speed, (spec.acceleration * -value * _delta))
+    _speed = move_toward(_speed, -spec.max_reverse_speed, (spec.acceleration * -value * _physics_delta))
     return
 
   # If the value is 0 then the vehicle is coasting so we
   # slow it to a stop by the coasting rate from the spec
-  _speed = move_toward(_speed, 0, spec.coasting * _delta)
+  _speed = move_toward(_speed, 0, spec.coasting * _physics_delta)
 
 
 ## Used to steer the vehicle using
@@ -101,8 +101,8 @@ func _steer(value: float) -> void:
   var steer_limit := metres_per_second / spec.turning_radius
   var grip_limit := spec.grip / maxf(metres_per_second, 0.1)
 
-  _steering = move_toward(_steering, value, spec.steering_speed * _delta)
-  _heading += (_steering * minf(steer_limit, grip_limit) * signf(_speed) * _delta)
+  _steering = move_toward(_steering, value, spec.steering_speed * _physics_delta)
+  _heading += (_steering * minf(steer_limit, grip_limit) * signf(_speed) * _physics_delta)
 
 ## Used to move the vehicle by calculating its new
 ## velocity and return if the body collided or not
@@ -118,7 +118,7 @@ func _move() -> bool:
 ## to display based on the vehicle heading and steering
 func _update_sprites(is_braking: bool) -> void:
   var direction_index := posmod(roundi(_heading / TAU * DIRECTIONS), DIRECTIONS)
-  var wheel_index := roundi(_steering * 2) + 2    # 0 is full left, 2 is straight, 4 is full right
+  var wheel_index := roundi(_steering * 2) + 2
 
   _body.frame = wheel_index * DIRECTIONS + direction_index
   _brake_lights.frame = direction_index
