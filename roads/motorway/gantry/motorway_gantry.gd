@@ -19,9 +19,9 @@ const SIGN_TRANSFORMS: Dictionary = {
   Direction.RIGHT: Transform2D(Vector2(0.5, -0.375), Vector2(0, 0.5), Vector2(0, 62)),
 }
 
-const SIGN_POSITIONS: Dictionary = {
-  Direction.LEFT: Vector2(-107, -61),
-  Direction.RIGHT: Vector2(-102, 35),
+const SIGN_OFFSETS: Dictionary = {
+  Direction.LEFT: Vector2(-107, -157),
+  Direction.RIGHT: Vector2(-102, -61),
 }
 
 const SIGN_COLOURS: Dictionary = {
@@ -103,8 +103,8 @@ func _refresh() -> void:
   # Update the frame coords for each
   # sprite to display the correct frame
   _top.frame_coords = Vector2i(0, direction)
-  _centre_pillar.frame_coords = Vector2i(1, direction)
-  _shadow.frame_coords = Vector2i(5, direction)
+  _centre_pillar.frame_coords = Vector2i(0, direction)
+  _shadow.frame_coords = Vector2i(1, direction)
 
   # Set the transform and colour of the sign text
   # so it matches the direction of the sign
@@ -119,9 +119,15 @@ func _refresh() -> void:
   _junction_label.text = junction
 
   # Update the sign text sprite texture from the
-  # sign viewport and set the correct position
+  # sign viewport and set the correct offset
   _sign_text.texture = _sign_viewport.get_texture()
-  _sign_text.position = SIGN_POSITIONS[direction]
+  _sign_text.offset = SIGN_OFFSETS[direction]
+
+  if direction == Direction.LEFT:
+    _speed_signs.offset = Vector2(-56, -68)
+
+  if direction == Direction.RIGHT:
+    _speed_signs.offset = Vector2(-50, 11)
 
   # Show the speed limit signs if
   # a speed limit has been set
@@ -130,5 +136,5 @@ func _refresh() -> void:
   # If a speed limit has been set then calculate the x
   # frame coord to display the correct speed limit
   if (has_speed_limit == true):
-    var x := SpeedLimit.values().find(speed_limit) + 1
+    var x := SpeedLimit.values().find(speed_limit)
     _speed_signs.frame_coords = Vector2i(x, direction)
