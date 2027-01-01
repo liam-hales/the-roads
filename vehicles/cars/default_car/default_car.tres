@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="VehicleSpec" format=3 uid="uid://guqkmhkfnjkx"]
+
+[ext_resource type="Texture2D" uid="uid://iob20cw183ep" path="res://vehicles/cars/default_car/default_car.png" id="1_body"]
+[ext_resource type="Texture2D" uid="uid://barbkep2xri64" path="res://vehicles/cars/default_car/default_car_brake_lights.png" id="2_brake"]
+[ext_resource type="Script" uid="uid://wamm43kwqjha" path="res://vehicles/vehicle_spec.gd" id="3_spec"]
+
+[resource]
+script = ExtResource("3_spec")
+body = ExtResource("1_body")
+brake_lights = ExtResource("2_brake")
+width = 2.0
+length = 4.7
+max_speed = 70
+max_reverse_speed = 10
+acceleration = 12.0
+braking = 40.0
+coasting = 5.0
+turning_radius = 5.5
+grip = 12.0
+steering_speed = 5.0
