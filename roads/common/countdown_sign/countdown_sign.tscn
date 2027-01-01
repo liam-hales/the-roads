@@ -8,5 +8,6 @@ script = ExtResource("1_a5eu2")
 
 [node name="Sign" type="Sprite2D" parent="." unique_id=1392031488]
 texture = ExtResource("1_2o2sn")
+offset = Vector2(18, -18)
 hframes = 4
 vframes = 2
